@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/snonux/yoga/internal/app"
+	"git.buetow.org/yoga/internal/app"
 )
 
 func TestRunPrintsVersion(t *testing.T) {

@@ -7,9 +7,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/snonux/yoga/internal/app"
-	"github.com/snonux/yoga/internal/fsutil"
-	"github.com/snonux/yoga/internal/meta"
+	"git.buetow.org/yoga/internal/app"
+	"git.buetow.org/yoga/internal/fsutil"
+	"git.buetow.org/yoga/internal/meta"
 )
 
 const defaultRoot = "~/Yoga"

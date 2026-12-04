@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/snonux/yoga/internal/tags"
-	"github.com/snonux/yoga/internal/thumbnail"
+	"git.buetow.org/yoga/internal/tags"
+	"git.buetow.org/yoga/internal/thumbnail"
 )
 
 type Loader struct {

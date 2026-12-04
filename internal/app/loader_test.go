@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/snonux/yoga/internal/tags"
+	"git.buetow.org/yoga/internal/tags"
 )
 
 func TestCollectVideoPathsDetectsMP4(t *testing.T) {
