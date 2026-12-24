@@ -30,7 +30,7 @@ Yoga recognises common video extensions (`.mp4`, `.mkv`, `.mov`, `.avi`, `.wmv`,
 - `t` – Edit tags for the selected video
 - `x` – Select a random video from filtered results
 - `H` / `h` – Hide or re-show the help footer
-- `q` – Quit
+- `q` – Quit (typed as text in the filter/tag dialogs; `ctrl+c` quits from anywhere)
 
 ### Filter Dialog
 

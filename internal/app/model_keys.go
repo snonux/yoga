@@ -8,7 +8,7 @@ import (
 )
 
 func (m model) handleKeyMsg(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
-	if cmd, handled := globalKeyHandler(msg); handled {
+	if cmd, handled := m.globalKeyHandler(msg); handled {
 		return m, cmd
 	}
 	if m.loading {
@@ -23,9 +23,18 @@ func (m model) handleKeyMsg(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	return m.handleTableKey(msg)
 }
 
-func globalKeyHandler(msg tea.KeyMsg) (tea.Cmd, bool) {
+// globalKeyHandler handles the quit keys before the key reaches any view, so
+// they also work while videos are loading. Ctrl+C always quits. While the tag or
+// filter editor is open, q is left for its text input: quitting there would make
+// q impossible to type and throw away the unsaved text.
+func (m model) globalKeyHandler(msg tea.KeyMsg) (tea.Cmd, bool) {
 	switch msg.String() {
-	case "ctrl+c", "q":
+	case "ctrl+c":
+		return tea.Quit, true
+	case "q":
+		if m.editingTags || m.showFilters {
+			return nil, false
+		}
 		return tea.Quit, true
 	default:
 		return nil, false
