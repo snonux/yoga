@@ -186,6 +186,38 @@ func TestCachePersistence(t *testing.T) {
 	}
 }
 
+func TestCacheLookupDeletedThumbnail(t *testing.T) {
+	c := newCache(t.TempDir())
+	modTime := time.Now()
+	if err := c.Store("clip.mp4", modTime, filepath.Join(t.TempDir(), "deleted.jpg")); err != nil {
+		t.Fatalf("Store failed: %v", err)
+	}
+	if path, ok := c.Lookup("clip.mp4", modTime); ok {
+		t.Fatalf("Lookup returned %s, which does not exist", path)
+	}
+}
+
+func TestCacheReportsUnusableFile(t *testing.T) {
+	corrupt := NewCache(t.TempDir())
+	if err := os.WriteFile(corrupt.path, []byte("not json"), 0o644); err != nil {
+		t.Fatalf("write cache: %v", err)
+	}
+	if err := corrupt.Load(); err == nil {
+		t.Error("expected Load to report invalid JSON")
+	}
+
+	blocked := NewCache(t.TempDir()) // A directory sits where the file belongs.
+	if err := os.Mkdir(blocked.path, 0o755); err != nil {
+		t.Fatalf("mkdir: %v", err)
+	}
+	if err := blocked.Load(); err == nil {
+		t.Error("expected Load to report the read error")
+	}
+	if err := blocked.Store("clip.mp4", time.Now(), "clip.jpg"); err == nil {
+		t.Error("expected Store to report the write error")
+	}
+}
+
 func TestGenerateWithMissingFFmpeg(t *testing.T) {
 	g := &Generator{ffmpegPath: "nonexistent-ffmpeg-binary"}
 
